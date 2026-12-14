@@ -12,7 +12,8 @@ import { AuthProvider as WebAuth } from "../sources/web/components/auth/AuthProv
 import { AuthProvider as AppAuth } from "../sources/app/components/auth/AuthProvider";
 
 /** The real components expect their own project's providers around them. */
-function Frame({ platform, children }: { platform?: "web" | "app"; children: ReactNode }) {
+function Frame({ platform, bare, children }: { platform?: "web" | "app"; bare?: boolean; children: ReactNode }) {
+  if (bare) return <div className="min-h-screen bg-mel-bg font-sans text-mel-ink antialiased">{children}</div>;
   if (platform === "web") return <WebAuth><div className="font-sans text-mel-ink antialiased">{children}</div></WebAuth>;
   if (platform === "app") {
     return (
@@ -46,7 +47,7 @@ const preview: Preview = {
         document.documentElement.classList.toggle("dark", dark);
       }, [dark]);
       return (
-        <Frame platform={context.parameters.platform}>
+        <Frame platform={context.parameters.platform} bare={context.parameters.layout === "fullscreen" && context.title === "Introduction"}>
           <Story />
         </Frame>
       );
