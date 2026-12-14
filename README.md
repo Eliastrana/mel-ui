@@ -5,7 +5,7 @@ Every component in the Meløya app and on [meloya.no](https://www.meloya.no), ru
 ## Run it
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 npm run dev        # Storybook on http://localhost:6006
 npm run build      # static site in storybook-static/
 npm run typecheck  # the design system in src/
