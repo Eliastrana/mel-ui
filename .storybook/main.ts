@@ -25,11 +25,13 @@ const locate = (base: string) => exts.map((e) => base + e).find((p) => fs.exists
 const sources = {
   name: "melui-sources",
   enforce: "pre" as const,
-  // The framework turns "react-native" into the web version before plugins see it, so the copied files are pointed
-  // at our wrapper while they are read.
   transform(code: string, id: string) {
-    if (!id.includes("/sources/") || !code.includes("react-native")) return;
-    return { code: code.replace(/(from\s+)(["'])react-native\2/g, "$1$2virtual-react-native$2"), map: null };
+    if (!id.includes("/sources/")) return;
+    // The app only lets an example pick a ferry queue level while developing; here it always may.
+    const source = id.includes("/app/lib/ferryQueue") ? code.replace("__DEV__ && preview", "preview") : code;
+    // The framework turns "react-native" into the web version before plugins see it, so the copied files are pointed
+    // at our wrapper while they are read.
+    return { code: source.replace(/(from\s+)(["'])react-native\2/g, "$1$2virtual-react-native$2"), map: null };
   },
   resolveId(id: string, importer?: string) {
     if (id === "virtual-react-native") return mock("react-native.tsx");
@@ -40,6 +42,16 @@ const sources = {
     const side = /^@(web|app)\//.exec(id)?.[1] ?? (id.startsWith("@/") ? /\/sources\/(web|app)\//.exec(importer ?? "")?.[1] : undefined);
     if (side) return locate(path.join(root, "sources", side, id.replace(/^@(web|app)?\//, "")));
   },
+};
+
+/**
+ * The web plugin turns development mode on for the dev server, also for libraries bundled there without the worklet
+ * transform, and the animation library stops on that. This runs after it and keeps the mode off, as in the built site.
+ */
+const noDevMode = {
+  name: "melui-no-dev-mode",
+  enforce: "post" as const,
+  config: () => ({ define: { __DEV__: "false" }, optimizeDeps: { rolldownOptions: { transform: { define: { __DEV__: "false" } } } } }),
 };
 
 const env = {
@@ -59,7 +71,7 @@ const config: StorybookConfig = {
   viteFinal: (vite) => ({
     ...vite,
     base: "./",
-    plugins: [sources, ...(vite.plugins ?? [])],
+    plugins: [sources, ...(vite.plugins ?? []), noDevMode],
     define: { ...vite.define, "process.env": JSON.stringify(env), __DEV__: "false" },
     optimizeDeps: {
       ...vite.optimizeDeps,

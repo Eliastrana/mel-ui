@@ -42,17 +42,17 @@ function Tile({ area, label, story, app = false, zoom = 1, className = "", child
 
 function Hero() {
   return (
-    <section className="bento-mel flex min-h-0 flex-col items-center justify-center gap-4 overflow-auto rounded-3xl bg-[#0F2F2D] p-8 text-center text-white ring-1 ring-white/10">
+    <section className="bento-mel flex min-h-0 flex-col items-center justify-center gap-4 overflow-auto rounded-3xl bg-[#F5F6F2] p-8 text-center text-[#0F2F2D] ring-1 ring-mel-line">
       <h1 className="font-display text-6xl font-bold leading-none xl:text-7xl">mel-UI</h1>
-      <p className="max-w-md text-base leading-relaxed xl:text-lg" style={{ color: "rgba(255,255,255,0.88)" }}>
+      <p className="max-w-md text-base leading-relaxed xl:text-lg" style={{ color: "rgba(15,47,45,0.86)" }}>
         Every building block of the Meløya app and meloya.no in one place. The squares around this one are the real components: press them, swipe them, try them.
       </p>
       <nav aria-label="Sections" className="flex flex-wrap justify-center gap-2">
         {[["Design system", "design-system-actions-button--variants"], ["App", "app-home-and-news--hero"], ["Website", "website-news-and-events--card"]].map(([name, id]) => (
-          <a key={name} {...to(id)} className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0F2F2D] transition hover:bg-[#D9ECE4]">{name}</a>
+          <a key={name} {...to(id)} className="rounded-full bg-[#0E6B63] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0F2F2D]">{name}</a>
         ))}
       </nav>
-      <p className="max-w-sm text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.62)" }}>Sea green, warm stone and Redaction for headings. All names, news and pictures here are made up. Theme and signed-in user are switched in the toolbar.</p>
+      <p className="max-w-sm text-xs leading-relaxed" style={{ color: "rgba(15,47,45,0.62)" }}>Sea green, warm stone and Redaction for headings. All names, news and pictures here are made up. Theme and signed-in user are switched in the toolbar.</p>
     </section>
   );
 }
