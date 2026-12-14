@@ -8,7 +8,7 @@ import { QueueBadge } from "./QueueBadge";
 import { QuizAnswer, QuizBanner } from "./Quiz";
 import { TicketCard } from "./TicketCard";
 
-const meta: Meta = { title: "Meløya/Content" };
+const meta: Meta = { title: "Design system/Meløya/Content" };
 export default meta;
 type Story = StoryObj;
 

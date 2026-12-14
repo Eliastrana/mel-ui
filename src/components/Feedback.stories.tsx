@@ -6,7 +6,7 @@ import { TextField } from "./Field";
 import { ConfirmDialog, Modal } from "./Modal";
 import { Spinner } from "./Spinner";
 
-const meta: Meta = { title: "Feedback/States and dialogs" };
+const meta: Meta = { title: "Design system/Feedback/States and dialogs" };
 export default meta;
 type Story = StoryObj;
 

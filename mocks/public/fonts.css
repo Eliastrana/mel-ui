@@ -1,0 +1,4 @@
+/* The app refers to its display face by these names. */
+@font-face { font-family: "Redaction-Regular"; src: url("fonts/Redaction-Regular.ttf"); }
+@font-face { font-family: "Redaction-Italic"; src: url("fonts/Redaction-Italic.ttf"); }
+@font-face { font-family: "Redaction-Bold"; src: url("fonts/Redaction-Bold.ttf"); }

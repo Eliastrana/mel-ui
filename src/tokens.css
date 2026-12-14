@@ -1,0 +1,44 @@
+/* mel-UI colour variables (same values as styles.css). */
+  :root {
+    --mel-bg: 245 246 242;
+    --mel-surface: 255 255 255;
+    --mel-inset: 236 240 234;
+    --mel-line: 221 229 222;
+    --mel-ink: 15 47 45;
+    --mel-muted: 94 114 110;
+    --mel-accent: 14 107 99;
+    --mel-accent-hover: 12 90 84;
+    --mel-on-accent: 255 255 255;
+    --mel-soft: 217 236 228;
+    --mel-on-soft: 11 74 69;
+    --mel-danger: 165 38 30;
+    --mel-danger-soft: 246 217 213;
+    --mel-on-danger: 255 255 255;
+    --mel-warning: 133 90 14;
+    --mel-warning-soft: 247 233 200;
+    --mel-success: 26 106 63;
+    --mel-success-soft: 221 240 228;
+    color-scheme: light;
+  }
+
+  .dark {
+    --mel-bg: 9 30 29;
+    --mel-surface: 15 47 45;
+    --mel-inset: 21 58 55;
+    --mel-line: 31 61 58;
+    --mel-ink: 230 238 233;
+    --mel-muted: 147 163 159;
+    --mel-accent: 74 156 142;
+    --mel-accent-hover: 90 170 156;
+    --mel-on-accent: 7 28 27;
+    --mel-soft: 21 58 55;
+    --mel-on-soft: 181 217 205;
+    --mel-danger: 242 162 155;
+    --mel-danger-soft: 70 32 30;
+    --mel-on-danger: 42 13 11;
+    --mel-warning: 235 203 132;
+    --mel-warning-soft: 61 48 21;
+    --mel-success: 148 214 176;
+    --mel-success-soft: 23 61 41;
+    color-scheme: dark;
+  }

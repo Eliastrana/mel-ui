@@ -1,0 +1,43 @@
+import type { Meta } from "@storybook/react-native-web-vite";
+import BoatSchedule, { RouteDepartures } from "@web/components/ferry/FerrySchedule";
+import FerryPanelContent from "@web/components/ferry/FerryPanelContent";
+import MapSheet from "@web/components/ferry/MapSheet";
+import CompactLocationCard from "@web/components/lokasjoner/CompactLocationCard";
+import CompactLocationsGrid from "@web/components/lokasjoner/CompactLocationsGrid";
+import HighlightedLokasjonerSection from "@web/components/lokasjoner/HighlightedLokasjonerSection";
+import LocationCard from "@web/components/lokasjoner/LokasjonerCard";
+import LocationsGrid from "@web/components/lokasjoner/LokasjonerGrid";
+import LocationsSection from "@web/components/lokasjoner/LokasjonerSection";
+import LokalinfoCard from "@web/components/lokalinfo/LokalinfoCard";
+import LokalInfoDisplayer from "@web/components/lokalinfo/LokalInfoDisplayer";
+import HighlightedLokalinfoSection from "@web/components/lokalinfo/HighlightedLokalinfoSection";
+import MapComponent from "@web/components/map/MapComponent";
+import InnerMap from "@web/components/map/InnerMap";
+import LocationSheet from "@web/components/map/LocationSheet";
+import LocalPlacesMap from "@web/components/places/LocalPlacesMap";
+import { transportRoutes } from "@web/lib/transport";
+import { Opener } from "../helpers";
+import { Server } from "../server";
+import { info, place, places } from "../demo";
+
+export default { title: "Website/Ferry, places and maps", parameters: { platform: "web" } } satisfies Meta;
+
+const departures = [25, 105, 240].map((m, i) => ({ id: `${i}`, aimedDepartureTime: new Date(Date.now() + m * 60000).toISOString(), expectedDepartureTime: new Date(Date.now() + m * 60000).toISOString(), realtime: i === 0, cancelled: i === 2, requestStop: false, line: "18-187", notices: [] }));
+
+export const Timetable = { render: () => <BoatSchedule /> };
+export const OneRoute = { render: () => <RouteDepartures route={transportRoutes[0]} schedule={{ fetchedAt: "", today: "", tomorrow: "", routes: new Proxy({}, { get: () => departures }) } as any} now={Date.now()} /> };
+export const FerryPanel = { render: () => <FerryPanelContent /> };
+export const BottomSheet = { render: () => <div className="relative h-96"><MapSheet title="Ferga">Innhold over kartet.</MapSheet></div> };
+export const CompactPlace = { render: () => <div className="max-w-sm"><CompactLocationCard location={place} /></div> };
+export const CompactPlaces = { render: () => <CompactLocationsGrid locations={places} /> };
+export const FeaturedPlaces = { render: () => <Server component={HighlightedLokasjonerSection as any} /> };
+export const PlaceCard = { render: () => <div className="max-w-md"><LocationCard location={place} /></div> };
+export const PlaceGrid = { render: () => <LocationsGrid locations={places} /> };
+export const PlaceBrowser = { render: () => <LocationsSection locations={places} categories={[{ _id: "kat-0", title: "Tur", slug: "tur" }] as any} /> };
+export const LocalInfoCard = { render: () => <div className="max-w-sm"><LokalinfoCard item={info} /></div> };
+export const LocalInfoList = { render: () => <LokalInfoDisplayer lokalinfoList={[info, { ...info, _id: "li1", title: "Renovasjon" }] as any} /> };
+export const FeaturedInfo = { render: () => <Server component={HighlightedLokalinfoSection as any} /> };
+export const Map = { render: () => <div className="h-96"><MapComponent locations={places} autoFitBounds /></div> };
+export const MapCanvas = { render: () => <div className="h-96"><InnerMap locations={places} /></div> };
+export const PlaceSheet = { render: () => <Opener label="Vis sted">{(open, close) => (open ? <LocationSheet selected={place} onClose={close} /> : null)}</Opener> };
+export const LocalPlaces = { render: () => <LocalPlacesMap /> };

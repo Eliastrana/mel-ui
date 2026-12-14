@@ -1,0 +1,32 @@
+import type { Meta } from "@storybook/react-native-web-vite";
+import Navbar from "@web/components/layout/navbar/Navbar";
+import DarkModeToggle from "@web/components/layout/navbar/DarkModeToggle";
+import TemperatureDisplay from "@web/components/layout/navbar/TemperatureDisplay";
+import UserMenu from "@web/components/layout/navbar/UserMenu";
+import Footer from "@web/components/layout/footer/Footer";
+import ExploreComponent from "@web/components/layout/footer/ExploreComponent";
+import AOSWrapper from "@web/components/animation/AOSWrapper";
+import Intro from "@web/components/animation/Intro";
+import SearchModal from "@web/components/util/SearchModal";
+import WindChecker from "@web/components/util/WindChecker";
+import RequireAuth from "@web/components/auth/RequireAuth";
+import ViewCounter from "@web/components/ViewCounter";
+import Arsrapportad from "@web/components/Arsrapportad";
+import ThemeInitializer from "@web/components/layout/ThemeInitializer";
+import { Opener } from "../helpers";
+
+export default { title: "Website/Page frame", parameters: { platform: "web" } } satisfies Meta;
+
+export const NavigationBar = { render: () => <div className="relative h-48"><Navbar /></div> };
+export const Theme = { render: () => <><ThemeInitializer /><DarkModeToggle /></> };
+export const Temperature = { render: () => <TemperatureDisplay /> };
+export const Account = { render: () => <div className="flex h-64 justify-end"><UserMenu /></div> };
+export const PageFooter = { render: () => <Footer /> };
+export const Explore = { render: () => <ExploreComponent /> };
+export const HeroIntro = { render: () => <Intro /> };
+export const ScrollAnimations = { render: () => <AOSWrapper><div data-aos="fade-up" className="rounded-3xl bg-white p-6">Toner inn når den kommer til syne.</div></AOSWrapper> };
+export const Search = { render: () => <Opener label="Søk">{(open, close) => <SearchModal open={open} onClose={close} />}</Opener> };
+export const Wind = { render: () => <WindChecker /> };
+export const SignInRequired = { render: () => <RequireAuth><p>Bare innloggede ser dette. Bytt «User» i verktøylinjen.</p></RequireAuth> };
+export const Views = { render: () => <ViewCounter displayCounterId="demo" /> };
+export const AnnualReport = { render: () => <Arsrapportad /> };

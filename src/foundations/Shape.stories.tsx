@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { space } from "../tokens/index.js";
 import { Icon } from "../components/Icon";
 
-const meta: Meta = { title: "Foundations/Shape and icons", tags: ["!autodocs"] };
+const meta: Meta = { title: "Design system/Foundations/Shape and icons", tags: ["!autodocs"] };
 export default meta;
 
 export const Radius: StoryObj = {

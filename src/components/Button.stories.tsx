@@ -5,7 +5,7 @@ import { Chip } from "./Chip";
 import { IconButton } from "./IconButton";
 
 const meta = {
-  title: "Actions/Button",
+  title: "Design system/Actions/Button",
   component: Button,
   args: { children: "Kjøp billetter", variant: "primary", size: "md" },
   argTypes: {

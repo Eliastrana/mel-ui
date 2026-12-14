@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-const meta: Meta = { title: "Foundations/Typography", tags: ["!autodocs"] };
+const meta: Meta = { title: "Design system/Foundations/Typography", tags: ["!autodocs"] };
 export default meta;
 
 const rows = [

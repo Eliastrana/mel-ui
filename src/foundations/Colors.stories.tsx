@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { palettes, sea, semantic, stone } from "../tokens/index.js";
 
-const meta: Meta = { title: "Foundations/Colors", tags: ["!autodocs"] };
+const meta: Meta = { title: "Design system/Foundations/Colors", tags: ["!autodocs"] };
 export default meta;
 
 const Swatch = ({ color, name, note }: { color: string; name: string; note?: string }) => (

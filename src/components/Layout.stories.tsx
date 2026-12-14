@@ -5,7 +5,7 @@ import { Card } from "./Card";
 import { Group, Row } from "./Group";
 import { PageHeader, SectionHeader } from "./Headers";
 
-const meta: Meta = { title: "Layout/Cards and rows" };
+const meta: Meta = { title: "Design system/Layout/Cards and rows" };
 export default meta;
 type Story = StoryObj;
 

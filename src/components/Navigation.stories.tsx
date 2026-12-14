@@ -3,7 +3,7 @@ import { useState, type MouseEvent } from "react";
 import { LinkProvider, type LinkProps } from "../utils/link";
 import { NavPill, TabNav, ThemeToggle } from "./Navigation";
 
-const meta: Meta = { title: "Navigation/Menus" };
+const meta: Meta = { title: "Design system/Navigation/Menus" };
 export default meta;
 type Story = StoryObj;
 

@@ -1,0 +1,46 @@
+import type { Meta } from "@storybook/react-native-web-vite";
+import PdfBuilderPageClient from "@web/components/pdf-builder/PdfBuilderPageClient";
+import SetupForm from "@web/components/pdf-builder/SetupForm";
+import SidePanel, { Segmented, UploadButton } from "@web/components/pdf-builder/SidePanel";
+import EditorToolbar from "@web/components/pdf-builder/EditorToolbar";
+import PdfPage from "@web/components/pdf-builder/PdfPage";
+import OpenInApp from "@web/components/pdf-builder/OpenInApp";
+import { ResizeHandle } from "@web/components/pdf-builder/photoDrag";
+import MeloydaganPageClient from "@web/components/meloydagan/MeloydaganPageClient";
+import MeloydaganEditorClient from "@web/components/meloydagan/MeloydaganEditorClient";
+import MeloydaganNewsPageClient from "@web/components/meloydagan/MeloydaganNewsPageClient";
+import MeloydaganProgramPageClient from "@web/components/meloydagan/MeloydaganProgramPageClient";
+import MeloydaganMap from "@web/components/meloydagan/MeloydaganMap";
+import MeloyverseMap from "@web/components/meloyverse/MeloyverseMap";
+import InfoTvDashboard from "@web/components/infotv/InfoTvDashboard";
+import InfoTvRotator from "@web/components/infotv/InfoTvRotator";
+import MarketSlideshow from "@web/components/infotv/MarketSlideshow";
+import NewsSlideshow from "@web/components/infotv/NewsSlideshow";
+import TurismeSlideshow from "@web/components/infotv/TurismeSlideshow";
+import { defaultAppearance } from "@web/lib/pdfBuilder";
+import { State, nothing } from "../helpers";
+import { listing, newsList, photo, places } from "../demo";
+
+export default { title: "Website/Poster builder, festival, info screens", parameters: { platform: "web" } } satisfies Meta;
+
+const presets = [{ url: photo(0), label: "Hav" }, { url: photo(1), label: "Fjell" }];
+const appearance = () => ({ ...defaultAppearance });
+
+export const PosterBuilder = { render: () => <PdfBuilderPageClient /> };
+export const PosterSetup = { render: () => <State initial={{ title: "Julemarked", body: "Lørdag kl. 11" } as any}>{(v, set) => <SetupForm value={v} onChange={(c) => set({ ...v, ...c })} presetImages={presets} onCreate={nothing} />}</State> };
+export const PosterPage = { render: () => <div className="origin-top-left scale-[0.6]"><PdfPage html="<h1>Julemarked</h1><p>Lørdag kl. 11 på kaia.</p>" footerHtml="Velkommen!" appearance={appearance()} /></div> };
+export const PosterSidePanel = { render: () => <State initial={appearance()}>{(a, set) => <div className="max-w-sm"><SidePanel appearance={a} onAppearance={(c) => set({ ...a, ...c })} presetImages={presets} customTemplates={[]} onApplyTemplate={nothing} onSaveTemplate={nothing} onDeleteTemplate={nothing} /></div>}</State> };
+export const PosterControls = { render: () => <div className="space-y-3"><Segmented options={[{ id: "a", label: "Liten" }, { id: "b", label: "Stor" }]} value="a" onChange={nothing} /><UploadButton label="Last opp bilde" maxSize={1600} type="image/jpeg" onImage={nothing} /><div className="relative h-24 w-24 bg-white"><ResizeHandle onAppearance={nothing} /></div></div> };
+export const PosterToolbar = { render: () => <EditorToolbar field="body" textScale={1} atLimit={false} onTextScale={nothing} /> };
+export const ContinueInApp = { render: () => <OpenInApp device="ios" /> };
+export const Festival = { render: () => <MeloydaganPageClient /> };
+export const FestivalEditor = { render: () => <MeloydaganEditorClient /> };
+export const FestivalNews = { render: () => <MeloydaganNewsPageClient slug="mn0" /> };
+export const FestivalProgram = { render: () => <MeloydaganProgramPageClient slug="md0" /> };
+export const FestivalMap = { render: () => <MeloydaganMap locations={[{ id: "loc0", name: "Kaia", lat: 66.862, lng: 13.71 } as any]} mapArea={null} /> };
+export const VillageMap = { render: () => <div className="h-96"><MeloyverseMap center={{ lat: 66.86, lng: 13.7 }} placed={[]} houses={[]} availableHouses={[]} activePlacementMode={null} selected={null} onSelect={nothing} onMapClick={nothing} {...({} as any)} /></div> };
+export const InfoScreen = { render: () => <InfoTvDashboard nyheter={newsList as any} locations={places} /> };
+export const InfoScreenRotation = { render: () => <InfoTvRotator {...({ nyheter: newsList, locations: places } as any)} /> };
+export const InfoMarket = { render: () => <MarketSlideshow {...({ listings: [listing], items: [listing] } as any)} /> };
+export const InfoNews = { render: () => <NewsSlideshow nyheter={newsList as any} /> };
+export const InfoTourism = { render: () => <TurismeSlideshow locations={places} /> };

@@ -6,7 +6,7 @@ import { Group, SwitchRow } from "./Group";
 import { SearchInput } from "./SearchInput";
 import { Switch } from "./Switch";
 
-const meta: Meta = { title: "Forms/Inputs" };
+const meta: Meta = { title: "Design system/Forms/Inputs" };
 export default meta;
 type Story = StoryObj;
 

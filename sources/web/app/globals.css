@@ -1,0 +1,316 @@
+/* styles/globals.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Redaction: the display face of the Meløya app. */
+@font-face {
+  font-family: "Redaction";
+  src: url("/fonts/Redaction-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Redaction";
+  src: url("/fonts/Redaction-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Redaction";
+  src: url("/fonts/Redaction-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Light Theme Variables (the app's "sea" palette) */
+:root {
+  --background: #f5f6f2;
+  --foreground: #0f2f2d;
+  --surface: #ffffff;
+  --accent: #0e6b63;
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Redaction", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h4,
+  h5,
+  h6,
+  textarea,
+  p,
+  ul {
+    color: #0f2f2d;
+  }
+
+  .no-drag {
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+/* Dark Theme Variables */
+.dark {
+  --background: #091e1d;
+  --foreground: #e6eee9;
+  --surface: #0f2f2d;
+  --accent: #4a9c8e;
+  color: #e6eee9;
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Redaction", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h4,
+  h5,
+  h6,
+  textarea,
+  p,
+  ul {
+    color: #e6eee9;
+  }
+
+  .no-drag {
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+/* Body Styling */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+@font-face {
+  font-family: "Windsor Pro";
+  src: url("/fonts/WindsorProRg.TTF") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Windsor Pro";
+  src: url("/fonts/WindsorProBold.TTF") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Windsor Pro";
+  src: url("/fonts/WindsorProXBoldCn.TTF") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.stillefjerding-font {
+  font-family: "Roboto", sans-serif;
+}
+
+.stillefjerding-font h1,
+.stillefjerding-font h2,
+.stillefjerding-font h3 {
+  font-family:
+    "Windsor Pro",
+    "Windsor",
+    "Iowan Old Style",
+    "Book Antiqua",
+    "Palatino Linotype",
+    serif;
+}
+
+/* Custom Info Window Styles */
+.custom-info-window {
+  width: 60rem;
+  color: #0a0a0a;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+.custom-info-window-mobile {
+  width: 100%;
+  padding: 1rem;
+  color: #0a0a0a;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings in Info Window */
+.custom-info-window h2 {
+  color: #0a0a0a;
+}
+
+/* One look for the navbar pill and the pills/icons beside it (same height, border, shadow, glass; light and dark). */
+.nav-glass {
+  @apply flex h-11 items-center justify-center rounded-full border border-transparent bg-white/30 shadow-lg backdrop-blur-lg dark:border-white/10 dark:bg-[#0f2f2d];
+}
+
+/* Navbar waits for the hero intro overlay (Intro.tsx sets data-intro on <html>). */
+.site-navbar {
+  transition:
+    opacity 0.6s ease,
+    transform 0.3s ease;
+}
+html[data-intro="playing"] .site-navbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The hero title eases in once its photo is ready. */
+@keyframes introTitleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+    filter: blur(12px);
+    letter-spacing: 0.08em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    letter-spacing: 0;
+  }
+}
+
+/* Animations */
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.3);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  @keyframes slowZoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.1);
+    }
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Custom Spin Animations */
+@keyframes spin-sun {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-moon {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-sun {
+  animation: spin-sun 0.6s forwards;
+}
+
+.animate-spin-moon {
+  animation: spin-moon 0.6s forwards;
+}
+
+@keyframes slideFromRight {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  @keyframes slide-up {
+    0% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .animate-slide-up {
+    animation: slide-up 0.25s ease-out;
+  }
+}
+
+.animate-right {
+  display: inline-block;
+  max-width: 100%;
+  animation: slideFromRight 0.65s ease-out both;
+}
+
+
+/* Hide scrollbar but keep scrolling */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none; /* IE/Edge legacy */
+  scrollbar-width: none;    /* Firefox */
+}
+
+@keyframes fish-swim {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fish-track {
+  display: inline-block;
+  min-width: 200%;
+  animation: fish-swim 18s linear infinite;
+}

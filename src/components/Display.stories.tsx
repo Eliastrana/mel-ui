@@ -4,7 +4,7 @@ import { Badge, Tag } from "./Badge";
 import { DataTable } from "./DataTable";
 import { Stat } from "./Stat";
 
-const meta: Meta = { title: "Display/Data" };
+const meta: Meta = { title: "Design system/Display/Data" };
 export default meta;
 type Story = StoryObj;
 

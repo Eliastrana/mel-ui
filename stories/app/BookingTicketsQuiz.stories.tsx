@@ -1,0 +1,40 @@
+import type { Meta } from "@storybook/react-native-web-vite";
+import React from "react";
+import { View } from "react-native";
+import BookingCalendar from "@app/components/booking/BookingCalendar";
+import BookingSheet from "@app/components/booking/BookingSheet";
+import PriceEstimate from "@app/components/booking/PriceEstimate";
+import PriceList from "@app/components/booking/PriceList";
+import Calendar, { EventsList } from "@app/components/calendar/Calendar";
+import RecurrenceFields from "@app/components/events/RecurrenceFields";
+import TicketTypesEditor from "@app/components/events/TicketTypesEditor";
+import RSVPSection from "@app/components/rsvp/RSVPSection";
+import QrCode from "@app/components/tickets/QrCode";
+import TicketSection from "@app/components/tickets/TicketSection";
+import { TicketShell, Pass } from "@app/components/tickets/TicketDrop";
+import Leaderboard from "@app/components/quiz/Leaderboard";
+import QuizAd from "@app/components/quiz/QuizAd";
+import Snow from "@app/components/quiz/Snow";
+import { Opener, State, nothing } from "../helpers";
+import { events, iso, ymd } from "../demo";
+
+export default { title: "App/Events, booking, tickets, quiz", parameters: { platform: "app" } } satisfies Meta;
+
+const prices = [{ label: "Døgn", value: "1 500 kr" }, { label: "Helg", value: "2 500 kr" }];
+const ticket = { id: "t0", eventId: "a0", occurrenceId: "a0", title: "Julekonsert i Meløy kirke", date: ymd(2), startsAt: iso(2, 19), items: [{ type: "Voksen", qty: 2, price: 150 }], count: 2, price: 300, status: "valid", code: "DEMO-1234", holder: "Kari Nordmann" } as any;
+
+export const EventCalendar = { render: () => <Calendar /> };
+export const EventList = { render: () => <EventsList events={events} showDate countdown going={new Set(["a0"])} /> };
+export const SignUp = { render: () => <RSVPSection occurrenceId="a0" eventTitle="Julekonsert" /> };
+export const Repeats = { render: () => <State initial={{ frequency: "WEEKLY", interval: 1 } as any}>{(v, set) => <RecurrenceFields value={v} onChange={set} start={new Date()} />}</State> };
+export const TicketTypes = { render: () => <State initial={[{ key: "1", name: "Voksen", price: "150" }, { key: "2", name: "Barn", price: "50" }] as any}>{(v, set) => <TicketTypesEditor rows={v} onChange={set} onDragging={nothing} />}</State> };
+export const BuyTickets = { render: () => <TicketSection eventId="a0" occurrenceId="a0" date={ymd(2)} startsAt={iso(2, 19)} price={150} capacity={120} types={[{ name: "Voksen", price: 150 }, { name: "Barn", price: 50 }]} /> };
+export const TicketPass = { render: () => <View style={{ height: 520 }}><Pass t={ticket} w={340} n={1} i={0} onOpen={nothing} /></View> };
+export const TicketFrame = { render: () => <TicketShell><QrCode value="DEMO-1234" size={160} /></TicketShell> };
+export const Qr = { render: () => <QrCode value="https://www.meloya.no" size={220} /> };
+export const AvailabilityCalendar = { render: () => <State initial={null as string | null}>{(start, set) => <BookingCalendar busy={new Set([ymd(3), ymd(4)])} mine={new Set([ymd(8)])} start={start} onPick={set} />}</State> };
+export const BookingRequest = { render: () => <Opener label="Send forespørsel">{(open, close) => <BookingSheet visible={open} hytte="fjellheim" from={ymd(8)} to={ymd(10)} onClose={close} />}</Opener> };
+export const Prices = { render: () => <><PriceList prices={prices} /><PriceEstimate hytte="fjellheim" prices={prices} start={ymd(8)} end={ymd(10)} /></> };
+export const QuizInvite = { render: () => <QuizAd /> };
+export const Scores = { render: () => <Leaderboard weekDates={[ymd(-2), ymd(-1), ymd(0)]} todayStr={ymd(0)} /> };
+export const Snowfall = { render: () => <View style={{ height: 320, backgroundColor: "#06201F", borderRadius: 20, overflow: "hidden" }}><Snow /></View> };

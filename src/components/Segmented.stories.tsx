@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Segmented } from "./Segmented";
 
-const meta = { title: "Actions/Segmented", component: Segmented } satisfies Meta<typeof Segmented>;
+const meta = { title: "Design system/Actions/Segmented", component: Segmented } satisfies Meta<typeof Segmented>;
 export default meta;
 
 export const Default: StoryObj = {
