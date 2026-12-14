@@ -1,0 +1,8 @@
+/* Only for Storybook: the whole canvas takes the theme, not just the frame around a story. */
+body.sb-show-main {
+  background: rgb(var(--mel-bg));
+  color: rgb(var(--mel-ink));
+}
+.docs-story {
+  background: rgb(var(--mel-bg)) !important;
+}

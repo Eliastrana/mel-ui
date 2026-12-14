@@ -1,0 +1,46 @@
+{
+  "name": "melui",
+  "version": "2.0.0",
+  "description": "Meløya's design system: the look of the Meløya app and meloya.no, as React components with Storybook.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./preset": "./tailwind.preset.js",
+    "./styles.css": "./src/styles.css"
+  },
+  "files": [
+    "src",
+    "assets",
+    "tailwind.preset.js"
+  ],
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "framer-motion": ">=12",
+    "material-symbols": ">=0.30",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "tailwindcss": "^3.4"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@types/react": "19.2",
+    "@types/react-dom": "19.2",
+    "autoprefixer": "^10.7.1",
+    "framer-motion": "^12.43.0",
+    "material-symbols": "^0.51.0",
+    "postcss": "^8.5.35",
+    "react": "19.2",
+    "react-dom": "19.2",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3"
+  }
+}
